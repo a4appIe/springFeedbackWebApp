@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Feedback List</title>
+
+    <style>
+        :root {
+            --bg: #0b0f17;
+            --card: #111827;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --accent: #facc15;
+            --border: #1f2937;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 50px 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 18px;
+            margin-bottom: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+            border-radius: 10px 0 0 10px;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px rgba(250,204,21,0.15);
+        }
+
+        .name {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .message {
+            color: var(--muted);
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+        .empty {
+            margin-top: 40px;
+            padding: 30px 20px;
+            text-align: center;
+            background: #111827;
+            border: 1px dashed #1f2937;
+            border-radius: 12px;
+            color: #9ca3af;
+            position: relative;
+            transition: all 0.25s ease;
+        }
+
+        /* subtle hover polish */
+        .empty:hover {
+            border-color: #facc15;
+            box-shadow: 0 10px 25px rgba(250,204,21,0.1);
+        }
+
+        /* title */
+        .empty h3 {
+            color: #e5e7eb;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        /* message */
+        .empty p {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        /* call-to-action button */
+        .empty a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            background: #facc15;
+            color: black;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .empty a:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(250,204,21,0.3);
+        }
+    </style>
+    <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Feedbacks</h2>
+
+    <div th:if="${feedbacks == null or feedbacks.isEmpty()}" class="empty">
+        <p>No feedback yet 👀</p>
+        <p>Be the first to share your thoughts!</p>
+    </div>
+
+    <div th:if="${feedbacks != null and !feedbacks.isEmpty()}">
+        <div class="card" th:each="feedback : ${feedbacks}">
+            <div class="name" th:text="${feedback.name}"></div>
+            <div class="message" th:text="${feedback.message}"></div>
+        </div>
+    </div>
+
+
+    <a class="back" href="/">← Back</a>
+</div>
+
+</body>
+</html>
